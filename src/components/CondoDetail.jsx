@@ -59,7 +59,6 @@ function CondoDetail() {
 
   return (
     <main className="app">
-      <Link to="/">← Back</Link>
       <h1>{condo.name}</h1>
       <p className="subtitle">
         Building {condo.building ?? "—"} · Floor {condo.floor ?? "—"}
@@ -80,6 +79,8 @@ function CondoDetail() {
           ))}
         </div>
       )}
+      <br></br>
+      <Link to="/">← Back</Link>
     </main>
   );
 }
