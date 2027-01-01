@@ -67,48 +67,59 @@ function App() {
     return <div className="message">Error: {error}</div>;
   }
 
+  const condosByOwner = new Map();
+  condos.forEach(condo => {
+    const owner = condo.owner?.trim() || 'Unassigned';
+    const ownerCondos = condosByOwner.get(owner) || [];
+    ownerCondos.push(condo);
+    condosByOwner.set(owner, ownerCondos);
+  });
 
   return (
     <div className="app">
-      <h1>My Condo Collection</h1>
+      
 
-      <p className="subtitle">
-        Total condos: {condos.length}
-      </p>
+      {Array.from(condosByOwner, ([owner, ownerCondos]) => (
+        <section className="owner-group" key={owner}>
+          <h1 className="owner-heading">{owner}'s Condo</h1>
+          <p className="owner-count">
+            Total condos: {ownerCondos.length}
+          </p>
+          <div className="condo-grid">
+            {ownerCondos.map(condo => (
+              <Link to={`/condos/${condo.id}`} className="condo-card" key={condo.id}>
 
-      <div className="condo-grid">
-        {condos.map(condo => (
-          <Link to={`/condos/${condo.id}`} className="condo-card" key={condo.id}>
+                {condo.imageUrl ? (
+                  <img
+                    src={condo.imageUrl}
+                    alt={condo.name}
+                    className="condo-image"
+                  />
+                ) : (
+                  <div className="no-image">
+                    No Image Available
+                  </div>
+                )}
 
-            {condo.imageUrl ? (
-              <img
-                src={condo.imageUrl}
-                alt={condo.name}
-                className="condo-image"
-              />
-            ) : (
-              <div className="no-image">
-                No Image Available
-              </div>
-            )}
+                <div className="condo-info">
+                  <h2>{condo.name}</h2>
 
-            <div className="condo-info">
-              <h2>{condo.name}</h2>
+                  <p>
+                    <strong>Size:</strong>{' '}
+                    {condo.size_sqm ?? '-'} sqm
+                  </p>
 
-              <p>
-                <strong>Size:</strong>{' '}
-                {condo.size_sqm ?? '-'} sqm
-              </p>
+                  <p>
+                    <strong>Floor:</strong>{' '}
+                    {condo.floor ?? '-'}
+                  </p>
+                </div>
 
-              <p>
-                <strong>Floor:</strong>{' '}
-                {condo.floor ?? '-'}
-              </p>
-            </div>
-
-          </Link>
-        ))}
-      </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ))}
     </div>
   );
 }

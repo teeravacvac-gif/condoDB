@@ -18,11 +18,34 @@ body {
 
 h1 {
   margin-bottom: 8px;
+
 }
 
 .subtitle {
   color: #777;
   margin-bottom: 25px;
+}
+
+.owner-group {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #ddd;
+}
+
+.owner-group:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.owner-heading {
+  margin: 0 0 16px;
+  
+}
+
+.owner-count {
+  margin: 0 0 16px;
+  color: #777;
+  font-weight: 400;
 }
 
 .condo-grid {
