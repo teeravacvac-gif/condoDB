@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import { supabase } from './supabaseClient'
 import './App2.css';
+import { Link } from 'react-router-dom'
 
 function App() {
   const [condos, setCondos] = useState([]);
@@ -66,6 +67,7 @@ function App() {
     return <div className="message">Error: {error}</div>;
   }
 
+
   return (
     <div className="app">
       <h1>My Condo Collection</h1>
@@ -76,7 +78,7 @@ function App() {
 
       <div className="condo-grid">
         {condos.map(condo => (
-          <div className="condo-card" key={condo.id}>
+          <Link to={`/condos/${condo.id}`} className="condo-card" key={condo.id}>
 
             {condo.imageUrl ? (
               <img
@@ -104,7 +106,7 @@ function App() {
               </p>
             </div>
 
-          </div>
+          </Link>
         ))}
       </div>
     </div>
